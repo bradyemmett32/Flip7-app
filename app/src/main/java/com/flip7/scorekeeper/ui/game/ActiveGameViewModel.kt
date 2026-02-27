@@ -33,6 +33,8 @@ data class ActiveGameUiState(
     val sortedPlayerStates: List<PlayerRoundState> = emptyList(),
     val canUndo: Boolean = false,
     val showEndGameDialog: Boolean = false,
+    /** True while a round submission coroutine is in flight — prevents double-submit */
+    val isSubmitting: Boolean = false,
     /** When non-null, navigate to GameEndScreen with this gameId */
     val completedGameId: Long? = null
 )
@@ -86,7 +88,8 @@ class ActiveGameViewModel(
                     compareByDescending<PlayerRoundState> { ps -> ps.currentScore }
                         .thenBy { ps -> ps.selectionOrder }
                 ),
-                canUndo = canUndo
+                canUndo = canUndo,
+                isSubmitting = false
             )
         }
     }
@@ -110,6 +113,7 @@ class ActiveGameViewModel(
     }
 
     fun submitRound() {
+        if (_uiState.value.isSubmitting) return
         val state = _uiState.value
         // Validate all inputs
         val parsed = state.playerStates.map { ps ->
@@ -126,6 +130,7 @@ class ActiveGameViewModel(
             return
         }
 
+        _uiState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {
             val currentRound = state.roundNumber
             val entries = parsed.map { (ps, points) ->

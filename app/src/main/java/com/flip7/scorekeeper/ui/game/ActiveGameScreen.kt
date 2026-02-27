@@ -175,6 +175,7 @@ fun ActiveGameScreen(
                 Spacer(Modifier.height(8.dp))
                 Button(
                     onClick = viewModel::submitRound,
+                    enabled = !uiState.isSubmitting,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
