@@ -44,6 +44,9 @@ class GameRepository(
     suspend fun updateGamePlayers(gamePlayers: List<GamePlayer>) =
         gamePlayerDao.updateGamePlayers(gamePlayers)
 
+    suspend fun getGamePlayersForGames(gameIds: List<Long>): List<GamePlayer> =
+        gamePlayerDao.getGamePlayersForGames(gameIds)
+
     // --- RoundEntry ---
 
     fun getRoundEntriesForGame(gameId: Long): Flow<List<RoundEntry>> =
