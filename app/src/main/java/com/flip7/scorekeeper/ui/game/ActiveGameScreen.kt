@@ -17,8 +17,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -47,11 +49,15 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -127,6 +133,9 @@ fun ActiveGameScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
+        val focusRequesters = remember(uiState.playerStates.size) {
+            List(uiState.playerStates.size) { FocusRequester() }
+        }
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -162,11 +171,13 @@ fun ActiveGameScreen(
             }
 
             // Round entry per player
-            items(uiState.playerStates, key = { "entry_${it.playerId}" }) { ps ->
+            itemsIndexed(uiState.playerStates, key = { _, ps -> "entry_${ps.playerId}" }) { index, ps ->
                 RoundEntryRow(
                     ps = ps,
                     onInputChange = { viewModel.onRoundInputChange(ps.playerId, it) },
-                    onFlip7Toggle = { viewModel.onFlip7BonusToggle(ps.playerId) }
+                    onFlip7Toggle = { viewModel.onFlip7BonusToggle(ps.playerId) },
+                    focusRequester = focusRequesters[index],
+                    nextFocusRequester = focusRequesters.getOrNull(index + 1)
                 )
             }
 
@@ -277,7 +288,9 @@ private fun ScoreboardRow(ps: PlayerRoundState, isLeader: Boolean) {
 private fun RoundEntryRow(
     ps: PlayerRoundState,
     onInputChange: (String) -> Unit,
-    onFlip7Toggle: () -> Unit
+    onFlip7Toggle: () -> Unit,
+    focusRequester: FocusRequester,
+    nextFocusRequester: FocusRequester?
 ) {
     val bonusBg by animateColorAsState(
         targetValue = if (ps.isFlip7Bonus) BonusGold.copy(alpha = 0.18f) else Color.Transparent,
@@ -345,11 +358,19 @@ private fun RoundEntryRow(
                 OutlinedTextField(
                     value = ps.roundInput,
                     onValueChange = onInputChange,
-                    modifier = Modifier.width(80.dp),
+                    modifier = Modifier
+                        .width(80.dp)
+                        .focusRequester(focusRequester),
                     label = { Text("Pts", style = MaterialTheme.typography.labelSmall) },
                     isError = ps.inputError,
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = if (nextFocusRequester != null) ImeAction.Next else ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = { nextFocusRequester?.requestFocus() }
+                    ),
                     shape = RoundedCornerShape(8.dp)
                 )
 
