@@ -71,11 +71,14 @@ class PlayerDetailViewModel(
 
         val gameMap = allGames.associateBy { it.id }
 
+        val allGameIds = gamePlayers.map { it.gameId }
+        val allGpByGame = gameRepository.getGamePlayersForGames(allGameIds).groupBy { it.gameId }
+
         val history = gamePlayers
             .sortedByDescending { gp -> gameMap[gp.gameId]?.startedAt ?: 0L }
             .mapNotNull { gp ->
                 val game = gameMap[gp.gameId] ?: return@mapNotNull null
-                val allGpInGame = gameRepository.getGamePlayersForGameSync(gp.gameId)
+                val allGpInGame = allGpByGame[gp.gameId] ?: emptyList()
                 val opponentNames = allGpInGame
                     .filter { it.playerId != playerId }
                     .mapNotNull { playerMap[it.playerId]?.name }

@@ -19,6 +19,9 @@ interface GamePlayerDao {
     @Query("SELECT * FROM game_players WHERE playerId = :playerId ORDER BY gameId DESC")
     fun getGamePlayersForPlayer(playerId: Long): Flow<List<GamePlayer>>
 
+    @Query("SELECT * FROM game_players WHERE gameId IN (:gameIds)")
+    suspend fun getGamePlayersForGames(gameIds: List<Long>): List<GamePlayer>
+
     @Insert
     suspend fun insertGamePlayers(gamePlayers: List<GamePlayer>)
 

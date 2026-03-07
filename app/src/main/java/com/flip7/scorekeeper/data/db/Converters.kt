@@ -9,5 +9,6 @@ class Converters {
     fun fromEndReason(value: EndReason?): String? = value?.name
 
     @TypeConverter
-    fun toEndReason(value: String?): EndReason? = value?.let { EndReason.valueOf(it) }
+    fun toEndReason(value: String?): EndReason? =
+        value?.let { name -> EndReason.entries.firstOrNull { it.name == name } }
 }
