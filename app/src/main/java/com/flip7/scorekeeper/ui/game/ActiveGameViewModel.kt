@@ -205,18 +205,11 @@ class ActiveGameViewModel(
             }
             placement++
         }
-        gameRepository.updateGamePlayers(updatedGamePlayers)
-
-        val game = gameRepository.getGameById(gameId)
-        if (game != null) {
-            gameRepository.updateGame(
-                game.copy(
-                    endedAt = System.currentTimeMillis(),
-                    endReason = reason,
-                    winnerId = winnerId
-                )
-            )
-        }
+        val game = gameRepository.getGameById(gameId) ?: return
+        gameRepository.finalizeGame(
+            game.copy(endedAt = System.currentTimeMillis(), endReason = reason, winnerId = winnerId),
+            updatedGamePlayers
+        )
 
         _uiState.update { it.copy(showEndGameDialog = false, completedGameId = gameId) }
     }
