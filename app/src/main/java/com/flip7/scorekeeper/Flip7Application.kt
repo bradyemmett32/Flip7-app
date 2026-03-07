@@ -13,6 +13,7 @@ class Flip7Application : Application() {
 
     val gameRepository by lazy {
         GameRepository(
+            database,
             database.gameDao(),
             database.gamePlayerDao(),
             database.roundEntryDao()

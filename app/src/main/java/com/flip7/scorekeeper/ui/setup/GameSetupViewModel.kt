@@ -85,11 +85,10 @@ class GameSetupViewModel(
         if (selectedIds.size < 2) return
 
         viewModelScope.launch {
-            val gameId = gameRepository.insertGame(Game())
             val gamePlayers = selectedIds.mapIndexed { index, playerId ->
-                GamePlayer(gameId = gameId, playerId = playerId, selectionOrder = index)
+                GamePlayer(gameId = 0, playerId = playerId, selectionOrder = index)
             }
-            gameRepository.insertGamePlayers(gamePlayers)
+            val gameId = gameRepository.createGameWithPlayers(Game(), gamePlayers)
             _uiState.update { it.copy(startedGameId = gameId) }
         }
     }
