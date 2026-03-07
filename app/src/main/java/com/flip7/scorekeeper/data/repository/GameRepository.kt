@@ -8,6 +8,7 @@ import com.flip7.scorekeeper.data.db.dao.RoundEntryDao
 import com.flip7.scorekeeper.data.db.entities.Game
 import com.flip7.scorekeeper.data.db.entities.GamePlayer
 import com.flip7.scorekeeper.data.db.entities.RoundEntry
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 class GameRepository(
@@ -65,4 +66,10 @@ class GameRepository(
 
     suspend fun insertRoundEntries(roundEntries: List<RoundEntry>) =
         roundEntryDao.insertRoundEntries(roundEntries)
+
+    @Transaction
+    suspend fun finalizeGame(game: Game, updatedPlayers: List<GamePlayer>) {
+        gamePlayerDao.updateGamePlayers(updatedPlayers)
+        gameDao.updateGame(game)
+    }
 }
