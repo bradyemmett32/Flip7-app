@@ -1,5 +1,7 @@
 package com.flip7.scorekeeper.data.repository
 
+import androidx.room.RoomDatabase
+import androidx.room.withTransaction
 import com.flip7.scorekeeper.data.db.dao.GameDao
 import com.flip7.scorekeeper.data.db.dao.GamePlayerDao
 import com.flip7.scorekeeper.data.db.dao.RoundEntryDao
@@ -9,6 +11,7 @@ import com.flip7.scorekeeper.data.db.entities.RoundEntry
 import kotlinx.coroutines.flow.Flow
 
 class GameRepository(
+    private val database: RoomDatabase,
     private val gameDao: GameDao,
     private val gamePlayerDao: GamePlayerDao,
     private val roundEntryDao: RoundEntryDao
@@ -19,7 +22,13 @@ class GameRepository(
 
     suspend fun getGameById(id: Long): Game? = gameDao.getGameById(id)
 
-    suspend fun insertGame(game: Game): Long = gameDao.insertGame(game)
+    suspend fun createGameWithPlayers(game: Game, players: List<GamePlayer>): Long =
+        database.withTransaction {
+            val gameId = gameDao.insertGame(game)
+            val gamePlayers = players.map { it.copy(gameId = gameId) }
+            gamePlayerDao.insertGamePlayers(gamePlayers)
+            gameId
+        }
 
     suspend fun updateGame(game: Game) = gameDao.updateGame(game)
 
@@ -33,9 +42,6 @@ class GameRepository(
 
     fun getGamePlayersForPlayer(playerId: Long): Flow<List<GamePlayer>> =
         gamePlayerDao.getGamePlayersForPlayer(playerId)
-
-    suspend fun insertGamePlayers(gamePlayers: List<GamePlayer>) =
-        gamePlayerDao.insertGamePlayers(gamePlayers)
 
     suspend fun updateGamePlayer(gamePlayer: GamePlayer) =
         gamePlayerDao.updateGamePlayer(gamePlayer)
