@@ -2,38 +2,38 @@ package com.flip7.scorekeeper.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Primary turquoise palette
-val TurquoisePrimary = Color(0xFF26C6DA)
-val TurquoiseDark = Color(0xFF00838F)
-val TurquoiseLight = Color(0xFF80DEEA)
-val TurquoiseSurface = Color(0xFFE0F7FA)
+// Box Art Teal — the warm turquoise background from the Flip 7 box
+val TurquoisePrimary = Color(0xFF3DBCB3)
+val TurquoiseDark = Color(0xFF2A9E95)
+val TurquoiseLight = Color(0xFF7FDBD6)
+val TurquoiseSurface = Color(0xFFE0F5F4)
 
-// Gold accent (wins, highlights)
-val GoldAccent = Color(0xFFFFD54F)
-val GoldDark = Color(0xFFF9A825)
-val GoldLight = Color(0xFFFFF9C4)
+// Vintage Gold — the frame, large "7", and accent banners from the box art
+val GoldAccent = Color(0xFFF5C118)
+val GoldDark = Color(0xFFD4A010)
+val GoldLight = Color(0xFFFFF5D0)
 
-// Red accent (danger, end game)
-val RedAccent = Color(0xFFEF5350)
-val RedLight = Color(0xFFFFEBEE)
+// Box Red — the top badge and danger accent
+val RedAccent = Color(0xFFCC3535)
+val RedLight = Color(0xFFFFE4E4)
 
-// Dark theme backgrounds
-val DarkNavy = Color(0xFF0D1B2A)
-val DarkSurface = Color(0xFF1A2744)
-val DarkCard = Color(0xFF243156)
-val DarkCardBorder = Color(0xFF2E4070)
+// Dark theme backgrounds — deep teal-tinted slate
+val DarkNavy = Color(0xFF0A1C1C)
+val DarkSurface = Color(0xFF152A2A)
+val DarkCard = Color(0xFF1A3535)
+val DarkCardBorder = Color(0xFF254545)
 
-// Light theme backgrounds
-val LightBackground = Color(0xFFE8F5F7)
-val LightSurface = Color(0xFFF0FBFC)
-val LightBlueAccent = Color(0xFFE3F2FD)
-val LightCard = Color(0xFFFFFFFF)
+// Light theme backgrounds — box art inspired
+val LightBackground = Color(0xFFDDF2F0)
+val LightSurface = Color(0xFFF0FAF9)
+val LightBlueAccent = Color(0xFFFFF9F0)   // warm parchment for card surfaces
+val LightCard = Color(0xFFFFFBF0)
 
 // Text
-val TextOnDark = Color(0xFFE8F5F7)
-val TextOnDark2 = Color(0xFFB0BEC5)
-val TextOnLight = Color(0xFF0D1B2A)
-val TextOnLight2 = Color(0xFF455A64)
+val TextOnDark = Color(0xFFDFF5F3)
+val TextOnDark2 = Color(0xFF8FBFBB)
+val TextOnLight = Color(0xFF0A1C1C)
+val TextOnLight2 = Color(0xFF2A5050)
 
 // Flip7 bonus shimmer gold
 val BonusGold = Color(0xFFFFD700)

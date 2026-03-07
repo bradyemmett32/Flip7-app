@@ -1,5 +1,6 @@
 package com.flip7.scorekeeper.ui.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,11 +17,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -30,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -41,7 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flip7.scorekeeper.Flip7Application
 import com.flip7.scorekeeper.data.db.entities.EndReason
 import com.flip7.scorekeeper.ui.theme.GoldAccent
-import com.flip7.scorekeeper.ui.theme.TurquoisePrimary
+import com.flip7.scorekeeper.ui.theme.TextOnLight
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -68,45 +68,65 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(40.dp))
 
-            // Header / logo area
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = GoldAccent,
-                        modifier = Modifier.size(36.dp)
-                    )
+            // Header — box art inspired title area
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // Top gold rule
+                HorizontalDivider(
+                    color = GoldAccent,
+                    thickness = 2.5.dp,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+                Spacer(Modifier.height(14.dp))
+
+                // FLIP 7 title
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.Center
+                ) {
                     Text(
-                        text = " 7 ",
-                        fontSize = 72.sp,
+                        text = "FLIP",
+                        fontSize = 54.sp,
                         fontFamily = FontFamily.Serif,
                         fontWeight = FontWeight.ExtraBold,
-                        color = TurquoisePrimary
+                        color = MaterialTheme.colorScheme.onBackground,
+                        letterSpacing = 8.sp
                     )
-                    Icon(
-                        imageVector = Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = GoldAccent,
-                        modifier = Modifier.size(36.dp)
+                    Spacer(Modifier.size(10.dp))
+                    Text(
+                        text = "7",
+                        fontSize = 88.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = GoldAccent,
+                        lineHeight = 80.sp
                     )
                 }
-                Text(
-                    text = "FLIP 7",
-                    style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    letterSpacing = 8.sp
+
+                Spacer(Modifier.height(10.dp))
+
+                // Bottom gold rule
+                HorizontalDivider(
+                    color = GoldAccent,
+                    thickness = 2.5.dp,
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 )
+                Spacer(Modifier.height(10.dp))
+
                 Text(
-                    text = "Scorekeeper",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "SCOREKEEPER",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    letterSpacing = 6.sp,
+                    textAlign = TextAlign.Center
                 )
             }
 
-            // Latest game summary
+            // Latest game summary card
             if (!uiState.isLoading && uiState.latestGameSummary != null) {
                 val summary = uiState.latestGameSummary!!
                 val dateStr = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
@@ -115,20 +135,21 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(
-                            width = 1.dp,
-                            color = MaterialTheme.colorScheme.outline,
-                            shape = RoundedCornerShape(16.dp)
+                            width = 2.dp,
+                            color = GoldAccent.copy(alpha = 0.5f),
+                            shape = RoundedCornerShape(12.dp)
                         ),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Last Game",
+                            text = "LAST GAME",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            letterSpacing = 2.sp
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(
@@ -164,23 +185,26 @@ fun HomeScreen(
             // Action buttons
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+                // New Game — gold banner button (matches "PRESS YOUR LUCK!" from box art)
                 Button(
                     onClick = onNewGame,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(64.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
+                        containerColor = GoldAccent,
+                        contentColor = TextOnLight
                     )
                 ) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     Spacer(Modifier.size(8.dp))
                     Text(
-                        text = "New Game",
-                        style = MaterialTheme.typography.titleMedium
+                        text = "NEW GAME",
+                        style = MaterialTheme.typography.titleMedium,
+                        letterSpacing = 2.sp
                     )
                 }
 
@@ -188,14 +212,19 @@ fun HomeScreen(
                     onClick = onPlayerStats,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp),
-                    shape = RoundedCornerShape(16.dp)
+                        .height(52.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.primary
+                    )
                 ) {
                     Icon(Icons.Filled.BarChart, contentDescription = null)
                     Spacer(Modifier.size(8.dp))
                     Text(
-                        text = "Player Stats",
-                        style = MaterialTheme.typography.titleMedium
+                        text = "PLAYER STATS",
+                        style = MaterialTheme.typography.titleSmall,
+                        letterSpacing = 1.sp
                     )
                 }
             }
